@@ -142,7 +142,7 @@ Today dozens of student volunteers contribute to Project NexTech through teachin
           </P>
           <Figure
             src="/media/about/history/history-05.png"
-            caption="Placeholder caption for a recent photo representing where the organization is today."
+            caption="A photo from one of our recent [2.3] programs, showing students learning about how to make a science fair project."
           />
         </ArticleSection>
 
@@ -152,7 +152,7 @@ We believe students learn STEM best when they have something to do with it. Inst
           </P>
 
           <Highlight>
-            A placeholder highlight line capturing the core of our teaching philosophy.
+            We believe that students learn best by doing, and that STEM should be accessible to all students regardless of their background or resources.
           </Highlight>
 
           <P>
