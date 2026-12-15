@@ -32,9 +32,18 @@ export interface ActiveLinkProps {
   onClick?: () => void
 }
 
+/**
+ * The GitHub Pages build sets `trailingSlash: true`, so there `usePathname()`
+ * returns "/about/" while hrefs are written "/about". Normalize both sides.
+ * "/" is left as-is so the root never collapses to an empty string.
+ */
+function stripTrailingSlash(path: string): string {
+  return path !== '/' && path.endsWith('/') ? path.slice(0, -1) : path
+}
+
 export default function ActiveLink({ href, children, className = '', onClick }: ActiveLinkProps) {
   const pathname = usePathname()
-  const isActive = pathname === href
+  const isActive = stripTrailingSlash(pathname) === stripTrailingSlash(href)
 
   return (
     <Link
