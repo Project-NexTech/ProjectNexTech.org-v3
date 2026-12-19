@@ -24,15 +24,20 @@
   padding: 0.75rem 1.5rem;
 }
 
-/* Tailwind: mr-4 shrink-0 transition-opacity hover:opacity-80 */
+/**
+ * Tailwind: mr-4 shrink-0 (was transition-opacity hover:opacity-80)
+ *
+ * The hover uses brightness, not opacity: opacity lets the header background
+ * through, which tints the logo a different color in each theme.
+ */
 .logo {
   margin-inline-end: 1rem;
   flex-shrink: 0;
-  transition: opacity 150ms ease;
+  transition: filter 150ms ease;
 }
 
 .logo:hover {
-  opacity: 0.8;
+  filter: brightness(0.85);
 }
 
 /* Tailwind: h-9 w-auto */
