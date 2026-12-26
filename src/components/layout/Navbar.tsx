@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 import { NAV_PRIMARY, ORG } from '@/constants'
@@ -29,7 +28,13 @@ import s from './Navbar.module.css'
  * redirect cursors are reserved for content links and content buttons.
  */
 
-/** Contact / Dashboard / Log In, shared between the inline bar and the drawer. */
+/**
+ * Contact, shared between the inline bar and the drawer.
+ *
+ * Dashboard and Log In are HIDDEN until auth lands (Phase 7); see
+ * HIDDEN_NAV_ITEMS.md for the code to restore. The /dashboard route and the
+ * stubbed login state in siteContext are untouched.
+ */
 function UtilityItems({
   onNavigate,
   stacked = false,
@@ -37,8 +42,7 @@ function UtilityItems({
   onNavigate?: () => void
   stacked?: boolean
 }) {
-  const { isLoggedIn, user, signIn, toggleContact } = useSite()
-  const router = useRouter()
+  const { toggleContact } = useSite()
 
   const itemClass = cx(s.item, stacked ? s.itemStacked : s.itemInline)
 
@@ -47,43 +51,12 @@ function UtilityItems({
     toggleContact()
   }
 
-  // Clicking Dashboard while signed out behaves exactly like Log In.
-  const handleDashboard = () => {
-    onNavigate?.()
-    if (isLoggedIn) {
-      router.push('/dashboard')
-    } else {
-      signIn()
-    }
-  }
-
-  const handleSignIn = () => {
-    onNavigate?.()
-    signIn()
-  }
-
   return (
-    <>
-      {/* data-contact-toggle keeps the popup's outside-click handler from
-          closing it a beat before this button's own toggle runs. */}
-      <button type="button" data-contact-toggle onClick={handleContact} className={itemClass}>
-        Contact
-      </button>
-
-      <button type="button" onClick={handleDashboard} className={itemClass}>
-        Dashboard
-      </button>
-
-      {isLoggedIn && user ? (
-        /* Not a link, and deliberately never underlined — an underline would
-           imply it navigates somewhere. */
-        <span className={cx(itemClass, s.greeting)}>Hi, {user.firstName}</span>
-      ) : (
-        <button type="button" onClick={handleSignIn} className={itemClass}>
-          Log In
-        </button>
-      )}
-    </>
+    /* data-contact-toggle keeps the popup's outside-click handler from
+       closing it a beat before this button's own toggle runs. */
+    <button type="button" data-contact-toggle onClick={handleContact} className={itemClass}>
+      Contact
+    </button>
   )
 }
 

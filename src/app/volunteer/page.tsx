@@ -76,27 +76,29 @@ export default function VolunteerPage() {
         }
       />
 
-      <section>
-        <SectionHeader>Watch the video</SectionHeader>
-        <div className={s.frame}>
-          {VIDEO_ID ? (
-            /* Muted is required — browsers block autoplay with sound.
-               youtube-nocookie keeps the visitor out of Google's ad profile,
-               which matters on a site for students. */
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&mute=1`}
-              title="Volunteer information video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className={s.video}
-            />
-          ) : (
-            <p className={s.videoFallback}>
-              Could not read a video id from <code>MEDIA_LINKS.volunteerInfoVideo</code>.
-            </p>
-          )}
-        </div>
-      </section>
+      {MEDIA_LINKS.showVolunteerInfoVideo && (
+        <section>
+          <SectionHeader>Watch the video</SectionHeader>
+          <div className={s.frame}>
+            {VIDEO_ID ? (
+              /* Muted is required — browsers block autoplay with sound.
+                 youtube-nocookie keeps the visitor out of Google's ad profile,
+                 which matters on a site for students. */
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&mute=1`}
+                title="Volunteer information video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className={s.video}
+              />
+            ) : (
+              <p className={s.videoFallback}>
+                Could not read a video id from <code>MEDIA_LINKS.volunteerInfoVideo</code>.
+              </p>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className={s.section}>
         <SectionHeader>Join our Discord server</SectionHeader>

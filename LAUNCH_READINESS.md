@@ -19,6 +19,9 @@ content, a small amount of backend, and deployment.
 > content, and the legal review of Terms are all content problems that the
 > rebuild neither creates nor solves. They remain the long pole to launch.
 
+> **Hidden for now:** the Project Groups, Dashboard, and Log In navbar items
+> are hidden and will be implemented later. See `HIDDEN_NAV_ITEMS.md`.
+
 **How to read this:** each item is tagged.
 
 | Tag | Meaning |

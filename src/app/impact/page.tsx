@@ -156,7 +156,7 @@ Since beginning in San Diego in 2023, Project NexTech has expanded through both 
 
         <ArticleSection title="Quarterly impact reports" id="reports">
           <P>
-Our quarterly impact reports provide a more detailed record of Project NexTech&apos;s work than the totals shown above. Each report summarizes A, B, C, D,E, F.  Figures are compiled from Project NexTech&apos;s internal program and volunteer records and reviewed before publication. Publishing these reports also gives us a consistent record to submit to our sponsors and donors.
+Our quarterly impact reports provide a more detailed record of Project NexTech&apos;s work than the totals shown above. Each report summarizes <i><strong>A, B, C, D, E, F</strong></i>.  Figures are compiled from Project NexTech&apos;s internal program and volunteer records and reviewed before publication. Publishing these reports also gives us a consistent record to submit to our sponsors and donors.
           </P>
           <Note title="All reports">
             <ul className={s.reports}>

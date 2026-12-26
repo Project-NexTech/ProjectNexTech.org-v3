@@ -272,6 +272,8 @@ export const IMPACT_REPORTS: readonly ImpactReport[] = [
 ]
 
 export const MEDIA_LINKS = {
+  /** Set true to show the "Watch the video" section on /volunteer. */
+  showVolunteerInfoVideo: false,
   /** Placeholder video until the real volunteer info video is recorded. */
   volunteerInfoVideo: 'https://www.youtube.com/watch?v=LDU_Txk06tM',
   volunteerSlidesEmbed:
@@ -599,7 +601,9 @@ export const NAV_PRIMARY: readonly NavItem[] = [
   { label: 'Programs', to: '/programs' },
   { label: 'Curriculum', to: '/curriculum' },
   { label: 'Leadership', to: '/leadership' },
-  { label: 'Project Groups', to: '/project-groups' },
+  // Project Groups is hidden until real group data exists; the route still
+  // works. Restore: { label: 'Project Groups', to: '/project-groups' }, here,
+  // between Leadership and Contribute. See HIDDEN_NAV_ITEMS.md.
   { label: 'Contribute', to: '/contribute' },
   { label: 'Volunteer', to: '/volunteer' },
 ]
@@ -610,8 +614,10 @@ export const NAV_PRIMARY: readonly NavItem[] = [
  */
 export const NAV_UTILITY: readonly NavItem[] = [
   { label: 'Contact', action: 'contact' },
-  { label: 'Dashboard', to: '/dashboard' },
-  { label: 'Log In', action: 'login' },
+  // Dashboard and Log In are hidden until auth lands (Phase 7). Restore:
+  //   { label: 'Dashboard', to: '/dashboard' },
+  //   { label: 'Log In', action: 'login' },
+  // See HIDDEN_NAV_ITEMS.md.
 ]
 
 export const NAV_FOOTER: readonly NavItem[] = [
@@ -626,7 +632,7 @@ export const NAV_FOOTER: readonly NavItem[] = [
    ========================================================================== */
 
 export const NEWS_BAR = {
-  enabled: true,
+  enabled: false,
   text: 'Placeholder announcement — enrollment for the 2026 season is now open.',
   buttonLabel: 'Enroll now',
   buttonHref: FORMS.enrollment2026,

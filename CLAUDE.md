@@ -36,6 +36,9 @@ Companion documents:
   anything visual.
 - `LAUNCH_READINESS.md` — content and backend items blocking launch.
 
+> **Hidden for now:** the Project Groups, Dashboard, and Log In navbar items
+> are hidden and will be implemented later. See `HIDDEN_NAV_ITEMS.md`.
+
 ## Phase status
 
 The migration runs in phases with a verification gate at each one. **Stop at
